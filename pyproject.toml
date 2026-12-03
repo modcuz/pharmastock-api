@@ -1,0 +1,17 @@
+[project]
+name = "pharmastock-api"
+version = "1.0.0"
+description = "Inventory and expiry tracking API for community pharmacies and small clinics"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:logging"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI uses calls in default arguments (Depends/Query)
